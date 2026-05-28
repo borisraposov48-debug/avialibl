@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>АвиаЛиб - Библиотека МГТУ ГА</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        .header {
+            background: #0b3b5f;
+            color: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            background: white;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 0 1rem;
+            gap: 0.25rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #2c3e50;
+            transition: 0.2s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .tab-btn:hover {
+            color: #0b3b5f;
+            background: #eef2f5;
+        }
+
+        .tab-btn.active {
+            color: #0f67a5;
+            border-bottom-color: #0f67a5;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            background: white;
+            border-radius: 0 0 20px 20px;
+            margin: 0 1rem 2rem 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active-filter {
+            background: #0b3b5f;
+            color: white;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .material-card {
+            background: #f9fafc;
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .material-card:hover {
+            border-color: #bdd3ec;
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0b3b5f;
+        }
+
+        .card-meta {
+            font-size: 0.75rem;
+            color: #4a627a;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            background: #eef2f5;
+        }
+
+        .empty-message {
+            background: #fef9e3;
+            border-left: 5px solid #f5b042;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        .add-hint
+
+
+margin-top: 2rem;
+            text-align: center;
+            padding: 1rem;
+            background: #ecfdf5;
+            border-radius: 20px;
+            color: #2b6e4f;
+            font-size: 0.9rem;
+            border: 1px dashed #6fbf8c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            color: #5c6f87;
+            border-top: 1px solid #cbd5e1;
+            margin-top: 2rem;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+        }
+        .lightbox span {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📚 АвиаЛиб</h1>
+    <p>Единая база учебных материалов МГТУ ГА — направления, лекции, методички, экзамены</p>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" data-tab="tab-flight">✈️ Лётная эксплуатация</button>
+    <button class="tab-btn" data-tab="tab-dispatcher">🛰️ Организация перевозок / УВД</button>
+    <button class="tab-btn" data-tab="tab-engineer">🔧 Техническая эксплуатация ВС</button>
+    <button class="tab-btn" data-tab="tab-common">📖 Общие дисциплины</button>
+</div>
+
+<!-- ЛЁТНАЯ ЭКСПЛУАТАЦИЯ -->
+<div id="tab-flight" class="tab-content active">
+    <div class="filter-bar">
+        <div class="filter-group">
+            <span style="font-weight:500;">Фильтр по типу:</span>
+            <button class="filter-btn active-filter" data-type="lecture">📘 Лекции</button>
+            <button class="filter-btn" data-type="method">📙 Методички</button>
+            <button class="filter-btn" data-type="exam">📝 Экзамены</button>
+        </div>
+    </div>
+    
+    <div id="flight-materials-container" class="materials-grid"></div>
+
+    <div class="add-hint">
+        ➕ Позже в этот раздел можно будет загружать другие файлы: методички, билеты, чертежи.
+    </div>
+</div>
+
+<!-- Другие вкладки без материалов (заглушки) -->
+<div id="tab-dispatcher" class="tab-content">
+    <div class="empty-message">⚙️ Скоро появятся материалы по организации воздушных перевозок.</div>
+    <div class="add-hint">➕ Добавляйте сюда планы занятий, практикумы по радиообмену.</div>
+</div>
+<div id="tab-engineer" class="tab-content">
+    <div class="empty-message">⚙️ Материалы по конструкции двигателей, планера, техническому обслуживанию ВС.</div>
+    <div class="add-hint">➕ Место для чертежей, пособий по диагностике.</div>
+</div>
+<div id="tab-common" class="tab-content">
+    <div class="empty-message">⚙️ Физика, математика, английский для авиации.</div>
+    <div class="add-hint">➕ Словари, методички по оформлению ВКР.</div>
+</div>
+
+<footer>🧭 Прототип единой библиотеки МГТУ ГА. Изображения кликабельны — открываются в полном размере.</footer>
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span>&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<script>
+    // МАТЕРИАЛЫ ТОЛЬКО ДЛЯ ЛЁТНОЙ ЭКСПЛУАТАЦИИ (ЛЕКЦИИ) - 4 картинки
+    const allMaterials = [
+        { title: "Схема трёхфазной цепи (IMG_5701)", type: "lecture", img: "IMG_5701.jpeg", desc: "Обозначения A, B, C, IA, IB, IN, XL, XC" },
+        { title: "Уровень №1. Задача на ток IN", type: "lecture", img: "IMG_5702.jpeg", desc: "Дано: UA=220В, X=10 Ом, Найти IN" },
+        { title: "Схема соединения (IMG_5703)", type: "lecture", img: "IMG_5703.jpg", desc: "A, B, C, a, b, c, x₁, xₑ" },
+        { title: "Задача на мощность P и Q", type: "lecture", img: "IMG_5704.jpeg", desc: "Дано: QL=100 ВАР, XL=0.5 Ом, u=XC=1 Ом" }
+    ];
+
+    let currentFilter = "lecture";
+
+    function renderFlightMaterials() {
+        const conta
+
+
+iner = document.getElementById("flight-materials-container");
+        if (!container) return;
+        
+        const filtered = allMaterials.filter(m => m.type === currentFilter);
+        
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="empty-message">📭 Нет материалов выбранного типа. Переключите фильтр.</div>`;
+            return;
+        }
+        
+        container.innerHTML = filtered.map(mat => `
+            <div class="material-card" onclick="openImage('${mat.img}')">
+                <div class="card-title">📘 ${mat.title}</div>
+                <div class="card-meta">${mat.desc}</div>
+                <img class="image-preview" src="${mat.img}" alt="${mat.title}" onerror="this.src='https://placehold.co/400x200?text=Изображение+не+найдено'">
+                <div class="card-meta" style="margin-top:6px;">🖱️ Нажмите для увеличения</div>
+            </div>
+        `).join('');
+    }
+
+    function openImage(src) {
+        const lightbox = document.getElementById("lightbox");
+        const img = document.getElementById("lightbox-img");
+        img.src = src;
+        lightbox.style.display = "flex";
+    }
+    
+    function closeLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+
+    // Переключение вкладок
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    function switchTab(tabId) {
+        tabContents.forEach(content => content.classList.remove('active'));
+        const activeContent = document.getElementById(tabId);
+        if (activeContent) activeContent.classList.add('active');
+        tabBtns.forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+        });
+        // если переключились на летную — перерисовываем материалы
+        if (tabId === 'tab-flight') renderFlightMaterials();
+    }
+    
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            switchTab(tabId);
+        });
+    });
+    
+    // Фильтры внутри лётной эксплуатации
+    const filterBtns = document.querySelectorAll('#tab-flight .filter-btn');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active-filter'));
+            this.classList.add('active-filter');
+            const filterValue = this.getAttribute('data-type');
+            if (filterValue === 'lecture') currentFilter = 'lecture';
+            else if (filterValue === 'method') currentFilter = 'method';
+            else if (filterValue === 'exam') currentFilter = 'exam';
+            renderFlightMaterials();
+        });
+    });
+    
+    // начальная отрисовка
+    renderFlightMaterials();
+</script>
+</body>
+</html>{
